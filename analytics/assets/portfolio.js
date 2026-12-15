@@ -3,13 +3,51 @@
   const isAnalytics = root.querySelector('.vk').dataset.version === 'analytics';
   const labels = {home:'Welcome',about:'About me',data:'Data Projects',research:'Research Projects',beyond:isAnalytics?'Apart from Work':'Outside the Lab',writing:'Writing',cv:'CV',contact:'Contact',publications:'Publications & Preprints','cv-data':'Data Analysis CV','cv-research':'Computational Biology CV','alpha-preprint':'Alpha-Mod Preprint'};
   const folderOrder = ['about','data','research','beyond','writing','cv','contact'];
+  const dashboardBase = isAnalytics ? '../dashboards/' : 'dashboards/';
   const projects = {
-    alpha:{name:'Alpha-Mod: peptide modelling with AlphaFold2',category:'research',subtitle:'Master’s thesis · IIIT Delhi',tags:['AlphaFold2','ET-Flow','Python','Benchmarking'],question:'How can we predict the shape of a peptide when some of its amino acids are chemically modified?',work:'For my master’s thesis at IIIT Delhi, I built Alpha-Mod, a pipeline that uses AlphaFold2 to predict a peptide backbone and then incorporates and refines its modified residues.',result:'I benchmarked the pipeline across three peptide datasets and built batch processing, failure recovery, and reporting so the runs could be compared.',url:'https://github.com/raghavagps/Alpha-Mod'},
+    nhs:{
+      name:'NHS Prescribing Budget Analysis', category:'data',
+      subtitle:'Why Greater Manchester spent less on statins as prescriptions rose',
+      tags:['Python','SQL','SQLite','Excel'],
+      question:'Why did spending on statins fall even as the number of prescription items rose?',
+      work:'I analysed 435,705 public NHS records over 24 months. I separated the effects of changes in volume, product mix, units per item and unit cost, then built an Excel model to test budget scenarios.',
+      result:'Spending fell by £328,137 even as prescription items increased by 3.3%. Lower unit costs accounted for a £464,847 reduction, partly offset by higher volume.',
+      stats:[['435,705','NHS records'],['7.1%','lower spending'],['3.3%','more items']],
+      url:'https://github.com/varun-bhai/Prescribing-Budget-Analysis', demo:dashboardBase+'nhs/'
+    },
+    marketplace:{
+      name:'Marketplace Profitability & Seller Risk', category:'data',
+      subtitle:'Tracing a $1.96M contribution deficit across 1,200 simulated sellers',
+      tags:['Python','SQL','DuckDB','Plotly'],
+      question:'Where did the marketplace lose money, and which sellers warranted a closer look?',
+      work:'I reconciled commission revenue, reversals and operating costs across 156,121 simulated orders. I used SQL to rank 30 sellers for manual review by risk and financial exposure.',
+      result:'The simulated marketplace recorded a $1.96M contribution deficit on $27.15M in gross merchandise value. Electronics accounted for 52.6% of the deficit and 49.0% of sales value.',
+      stats:[['156,121','orders'],['1,200','sellers'],['30','sellers for review']],
+      url:'https://github.com/varun-bhai/Marketplace-Profitability-Seller-Risk', demo:dashboardBase+'marketplace/'
+    },
+    inventory:{
+      name:'Inventory Optimisation & Demand Forecasting', category:'data',
+      subtitle:'Which products need a new order, and which are already on the way?',
+      tags:['Python','SQL','SQLite','Streamlit'],
+      question:'How can a buyer reduce stockout risk without ordering the same stock twice?',
+      work:'I tested forecasts against three months of held-out sales from two years of simulated data. For each of 60 products, I ran 20,000 simulations of demand and supplier lead times.',
+      result:'Six products accounted for $32,526 in estimated revenue at risk. I recommended placing five new orders and expediting one overdue delivery. The forecasts had a weighted absolute percentage error of 26.5%.',
+      stats:[['60','products'],['12','suppliers'],['6','high-risk products']],
+      url:'https://github.com/varun-bhai/Inventory-Optimisation-Demand-Forecasting', demo:dashboardBase+'inventory/'
+    },
+    alpha:{
+      name:'Alpha-Mod', category:'research', subtitle:'Predicting the structure of modified peptides · First author, bioRxiv',
+      tags:['Python','AlphaFold2','ET-Flow','MACE-OFF23'],
+      question:'How can we predict the shape of a peptide when some of its amino acids are chemically modified?',
+      work:'For my master’s thesis at IIIT Delhi, I built a Python pipeline that predicts the peptide backbone, fits modified residues and refines the resulting structure. I automated benchmarking across three datasets.',
+      result:'On a benchmark of 257 peptides, Alpha-Mod’s mean all-atom RMSD was 4.30 Å, compared with 4.89 Å for AlphaFold 3. That is a 12.1% reduction in structural error on this dataset. I am the first author of the bioRxiv preprint, with Saloni Jain and Naman Kumar Mehta credited equally.',
+      url:'https://github.com/raghavagps/Alpha-Mod'
+    },
     root:{name:'Root Regeneration',category:'research',subtitle:'Plant biology · IISER Pune',tags:['Arabidopsis','Genotyping','Regeneration assays'],question:'How does autophagy affect the ability of Arabidopsis leaf tissue to form new roots?',work:'In Prof. Kalika Prasad’s lab, I screened ATG8F/ATG8H plants by PCR, identified two double mutants, and ran a pilot regeneration assay. I also worked on fluorescent reporters for ATHB8 and YUCCA4.',result:'The assay provided preliminary observations. Larger samples and microscopy were planned as follow-up.'},
     skin:{name:'Skin Lesion Classification',category:'research',subtitle:'Coursework · seven-class image classification',tags:['PyTorch','CNN','HAM10000'],question:'Can a small neural network learn to sort dermatoscopic images into seven categories?',work:'I wrote a data loader for RGB images organised by class, resized and normalised the inputs, and implemented a custom four-block PyTorch CNN and a training loop.',result:'The repository includes sample images and saved weights. The prototype demonstrates the training setup, with no verified held-out performance reported.',url:'https://github.com/varun-bhai/Skin_Disease_Classification_CNN_model'},
     genome:{name:'Mitochondrial Genome Comparison',category:'research',subtitle:'Exploratory semester project · COSPI Lab, IISER Pune',tags:['Comparative genomics','BLAST'],question:'What differs between human and yeast mitochondrial genomes?',work:'I explored differences in sequence composition and used a small script to scan for candidate open reading frames. I compared selected candidates with reference proteins using BLAST.',result:'This was an exercise in sequence comparison. The matches were exploratory leads.'},
-    upi:{name:'UPI Growth & Cash Access',category:'data',subtitle:'Payment adoption, merchant mix, and cash-access trends in India',tags:['SQL','SQLite','Python','HTML / JS'],question:'Where are digital payments growing, and how is cash access changing alongside them?',work:'Built a reproducible analytics model from eight public sources, with 16 SQL analyses and an interactive dashboard covering state growth, payment mix, and business signals.',result:'The analysis brings together state-level PhonePe activity and national payment and cash-access measures, with source definitions and validation checks.',url:'https://github.com/varun-bhai/upi-cash-context-india',demo:'https://varun-bhai.github.io/UPI-Growth-Cash-Access-Trends-in-India/dashboard_site/'},
-    promise:{name:'Promise at Risk',category:'data',subtitle:'Finding delivery failures that put customer trust at risk',tags:['SQL','SQLite','Python','Data quality'],question:'Which late deliveries should an operations team investigate first?',work:'Joined eight Olist tables into a model with one row per order, then analysed delivery delays, customer reviews, and seller exposure.',result:'Across 96,470 valid delivered orders, the analysis found an 8.1% late-delivery rate and BRL 1.35M in late-order value exposure.',url:'https://github.com/varun-bhai/promise-at-risk',demo:'https://varun-bhai.github.io/E-commerce-Delivery-Risk-and-KPI-Analysis./dashboard/'},
+    upi:{name:'UPI Growth & Cash Access',category:'data',subtitle:'Payment adoption, merchant mix, and cash-access trends in India',tags:['SQL','SQLite','Python','HTML / JS'],question:'Where are digital payments growing, and how is cash access changing alongside them?',work:'Built a reproducible analytics model from eight public sources, with 16 SQL analyses and an interactive dashboard covering state growth, payment mix, and business signals.',result:'The analysis brings together state-level PhonePe activity and national payment and cash-access measures, with source definitions and validation checks.',url:'https://github.com/varun-bhai/UPI-Growth-Cash-Access-Trends-in-India',demo:'https://varun-bhai.github.io/UPI-Growth-Cash-Access-Trends-in-India/dashboard_site/'},
+    promise:{name:'Promise at Risk',category:'data',subtitle:'Finding delivery failures that put customer trust at risk',tags:['SQL','SQLite','Python','Data quality'],question:'Which late deliveries should an operations team investigate first?',work:'Joined eight Olist tables into a model with one row per order, then analysed delivery delays, customer reviews, and seller exposure.',result:'Across 96,470 valid delivered orders, the analysis found an 8.1% late-delivery rate and BRL 1.35M in late-order value exposure.',stats:[['96,470','delivered orders'],['8.1%','arrived late'],['BRL 1.35M','late-order value']],url:'https://github.com/varun-bhai/E-commerce-Delivery-Risk-and-KPI-Analysis.',demo:'https://varun-bhai.github.io/E-commerce-Delivery-Risk-and-KPI-Analysis./dashboard/'},
   };
   const btn=(id,label,cls='')=>`<button type="button" class="cursor-interaction ${cls}" data-page="${id}">${label}</button>`;
   const link=(url,label)=>`<a href="${url}" target="_blank" rel="noopener noreferrer">${label} ↗</a>`;
@@ -18,8 +56,11 @@
   const rows=ids=>`<div class="project-list">${ids.map(id=>row(id,projects[id].name,projects[id].subtitle)).join('')}</div>`;
   const actions=(...items)=>`<div class="actions">${items.join('')}</div>`;
   const block=(title,copy)=>`<div class="block"><h3>${title}</h3><p>${copy}</p></div>`;
+  const latestData = ['nhs','marketplace','inventory'];
   const researchIds=['alpha','root','skin','genome'];
-  const preprint=()=>row('publications','PEPstrMOD2','Co-authored bioRxiv preprint · 2026');
+  const preprints=()=>`<div class="preprint-line">${eyebrow('PUBLICATIONS & PREPRINTS')}
+    ${row('alpha-preprint','Alpha-Mod','First author (equal contribution) · bioRxiv · November 2026')}
+    ${row('publications','PEPstrMOD2','Co-author · bioRxiv · July 2026')}</div>`;
   // Each site's assets folder holds its own CV files.
   const cvFiles = {
     'cv-data': { title:'Data Analysis', filename:'Varun-Kumar-Data-Analysis-CV.pdf' },
@@ -29,29 +70,53 @@
   function content(page,analytics) {
     if (projects[page]) {
       const p=projects[page];
-      return `${eyebrow(p.category==='data'?'DATA PROJECTS':'RESEARCH PROJECTS')}<h2>${p.name}</h2><p>${p.question}</p><div class="chips">${p.tags.map(t=>`<span>${t}</span>`).join('')}</div>${block(p.category==='data'?'What I built':'My contribution',p.work)}${block(p.category==='data'?'What I found':'Project outcome',p.result)}${page==='promise'?'<div class="stats"><div><strong>96,470</strong><small>delivered orders</small></div><div><strong>8.1%</strong><small>arrived late</small></div><div><strong>BRL 1.35M</strong><small>late-order value</small></div></div>':''}${actions(p.url?link(p.url,'View code'):'',p.demo?link(p.demo,'Open dashboard'):'',page==='alpha'?btn('alpha-preprint','See preprint →'):'')}`;
+      const stats = p.stats ? `<div class="stats">${p.stats.map(([value,label])=>
+        `<div><strong>${value}</strong><small>${label}</small></div>`).join('')}</div>` : '';
+      return `${eyebrow(p.category==='data'?'DATA PROJECTS':'RESEARCH PROJECTS')}<h2>${p.name}</h2>
+        <p>${p.question}</p><div class="chips">${p.tags.map(t=>`<span>${t}</span>`).join('')}</div>
+        ${actions(p.demo?link(p.demo,'Open dashboard'):'',p.url?link(p.url,'View code'):'',page==='alpha'?btn('alpha-preprint','See preprint →'):'')}
+        ${block(p.category==='data'?'What I built':'My contribution',p.work)}
+        ${block(p.category==='data'?'What I found':'Project outcome',p.result)}${stats}`;
     }
     if (cvFiles[page]) {
       const { title, filename } = cvFiles[page];
-      const pdfUrl='assets/'+filename;
+      const pdfUrl='assets/'+filename+'?v=20261215';
       return `${eyebrow('CURRICULUM VITAE')}<h2>${title} CV</h2>${actions(link(pdfUrl,'Open PDF'),`<a class="pdf-download" download="${filename}" href="${pdfUrl}">Download PDF ↓</a>`)}<iframe class="cv-document" src="${pdfUrl}#view=FitH" title="${title} CV"></iframe>`;
     }
     switch(page) {
-      case 'home': return `${eyebrow(analytics?'DATA ANALYSIS':'DATA · BIO')}<h1>Hi, I’m Varun.</h1><p>${analytics?'I got into data by asking questions about biology. Now I use the same curiosity to understand why orders arrive late and how people pay.':'I build tools to study biological and business data. My recent work includes modelling modified peptides and analysing where e-commerce deliveries go late.'}</p>${analytics?'':'<p class="muted">BS–MS in Computational Biology · IISER Pune<br>2021–2026 · Graduated May 2026</p>'}${analytics?actions(btn('data','Explore my data projects →','primary'),btn('cv-data','View Data Analysis CV')):actions(btn('research','Explore my research →','primary'),btn('data','Explore my data projects'))}<div class="block">${eyebrow('ON MY DESK')}${rows(['alpha','promise'])}</div>`;
-      case 'about': return `${eyebrow('ABOUT ME')}<h2>Varun Kumar</h2><p>${analytics?'I started in computational biology, where I worked with biological datasets during my thesis at IIIT Delhi. Now I work with business data, building analyses and dashboards around questions like where deliveries go wrong.':'I’m a BS–MS graduate in Computational Biology from IISER Pune. For my computational biology thesis at IIIT Delhi, I built and benchmarked a peptide structure pipeline in Prof. G. P. S. Raghava’s lab.'}</p><p>${analytics?'What I carried over from research is the habit of checking where the data came from and what a number actually measures. I like making those checks visible so someone else can trust and explore the result.':'I bring the same approach to analytics: make the inputs clear, check the assumptions, and build something someone else can use. I’ve applied it to e-commerce deliveries and digital payments.'}</p>${actions(btn('data','Data Projects'),btn('research','Research Projects'),btn('beyond',labels.beyond))}`;
-      case 'research': return `${eyebrow('SELECTED WORK')}<h2>Research Projects</h2><p>My thesis and selected projects in computational biology, plant biology, and image classification.</p>${rows(researchIds)}<div class="preprint-line">${eyebrow('PUBLICATIONS & PREPRINTS')}${preprint()}</div>`;
-      case 'data': return `${eyebrow('SELECTED WORK')}<h2>Data Projects</h2><p>Case studies with SQL models, validation checks, and dashboards you can explore.</p>${rows(['promise','upi'])}${actions(btn('cv-data','View Data Analysis CV →'))}`;
+      case 'home': {
+        const intro=analytics
+          ? 'I’m a Junior Project Analyst at ParallelDots. My projects use SQL and Python to explain changes in healthcare costs, evaluate marketplace profitability and forecast demand.'
+          : 'I study how modified peptides fold and use data to answer questions about healthcare spending, online marketplaces and inventory.';
+        return `${eyebrow(analytics?'DATA ANALYSIS':'DATA · BIO')}<h1>Hi, I’m Varun.</h1><p>${intro}</p>
+          ${analytics?'':'<p class="muted">BS–MS in Biology · IISER Pune · 2026<br>Computational biology thesis at IIIT Delhi</p>'}
+          ${analytics?actions(btn('data','Explore my data projects →','primary'),btn('cv-data','View Data Analysis CV')):actions(btn('research','Explore my research →','primary'),btn('data','Explore my data projects'))}
+          <div class="block">${eyebrow('ON MY DESK')}${rows(analytics?latestData:['alpha','nhs'])}</div>`;
+      }
+      case 'about': {
+        const work='I’m a Junior Project Analyst at ParallelDots. I coordinate image annotation for consumer products, check labels and work with data science, engineering and business teams to resolve issues.';
+        const study='I graduated from IISER Pune with a BS–MS in Biology. For my computational biology thesis at IIIT Delhi, I built Alpha-Mod to predict the structures of chemically modified peptides.';
+        return `${eyebrow('ABOUT ME')}<h2>Varun Kumar</h2><p>${analytics?work:study}</p><p>${analytics?study:work}</p>
+          ${actions(btn('data','Data Projects'),btn('research','Research Projects'),btn('beyond',labels.beyond))}`;
+      }
+      case 'research': return `${eyebrow('SELECTED WORK')}<h2>Research Projects</h2><p>My thesis and selected projects in computational biology, plant biology, and image classification.</p>${rows(researchIds)}${preprints()}`;
+      case 'data': return `${eyebrow('SELECTED WORK')}<h2>Data Projects</h2><p>Case studies with SQL models, validation checks, and dashboards you can explore.</p>${rows([...latestData,'promise','upi'])}${actions(btn('cv-data','View Data Analysis CV →'))}`;
       case 'alpha-preprint':
-        return `${eyebrow('ALPHA-MOD')}<h2>Preprint on the way</h2><p>I’ll share the Alpha-Mod preprint here when it’s available.</p>`;
-      case 'publications': return `${eyebrow('PUBLICATIONS & PREPRINTS')}<h2>PEPstrMOD2</h2><p>Next-generation tertiary structure prediction of chemically modified and non-natural peptides.</p><p>Saloni Jain, Naman Kumar Mehta, Sahil Raina, Pankaj Kumar, <strong>Varun</strong>, and Gajendra P. S. Raghava.</p><p>bioRxiv preprint · July 2026</p>${actions(link('https://doi.org/10.64898/2026.06.22.733733','Read preprint'),link('https://webs.iiitd.edu.in/raghava/pepstrmod/','Visit PEPstrMOD2'))}`;
+        return `${eyebrow('PUBLICATIONS & PREPRINTS')}<h2>Alpha-Mod</h2>
+          <p>Structure Prediction of Chemically Modified Peptides Using Machine Learning Force Fields</p>
+          <p><strong>Varun</strong>, Saloni Jain, Naman Kumar Mehta and Gajendra P. S. Raghava</p>
+          <p>First author · bioRxiv preprint · 30 November 2026</p>
+          <p>Saloni Jain, Naman Kumar Mehta and I contributed equally.</p>
+          ${actions(link('https://doi.org/10.64898/2026.11.28.769872','Read preprint'),link(projects.alpha.url,'View code'))}`;
+      case 'publications': return `${eyebrow('PUBLICATIONS & PREPRINTS')}<h2>PEPstrMOD2</h2><p>Next-generation tertiary structure prediction of chemically modified and non-natural peptides.</p><p>Saloni Jain, Naman Kumar Mehta, Sahil Raina, Pankaj Kumar, <strong>Varun</strong>, and Gajendra P. S. Raghava.</p><p>Co-author · bioRxiv preprint · July 2026</p><p>I helped prepare the dataset and analyse the benchmark results.</p>${actions(link('https://doi.org/10.64898/2026.06.22.733733','Read preprint'),link('https://webs.iiitd.edu.in/raghava/pepstrmod/','Visit PEPstrMOD2'))}`;
       case 'beyond': return `<h2>${labels.beyond}</h2>${block('Photography','I enjoy taking photos and finding interesting details in everyday scenes.')}${block('Movies & anime','I like watching movies and anime, and I’m always up for swapping recommendations.')}${block('Sports','I’m up for most sports. Badminton and football are the ones I play most.')}`;
-      case 'writing': return `${eyebrow('WRITING')}<h2>404: Draft not found</h2><figure class="nap" aria-label="Pixel drawing of a person sleeping in a chair, dreaming about a first draft."><canvas width="160" height="105" aria-hidden="true"></canvas><figcaption>I’ll write something here…<br>after this nap.</figcaption></figure>`;
+      case 'writing': return `${eyebrow('WRITING')}<h2>Writing</h2><figure class="nap" aria-label="Pixel drawing of a person sleeping in a chair, dreaming about a first draft."><canvas width="160" height="105" aria-hidden="true"></canvas><figcaption>My first post is still in the works.</figcaption></figure>`;
       case 'cv': {
         const data=row('cv-data','Data Analysis','PDF · case studies and analytics tools');
-        const research=row('cv-research','Computational Biology','PDF · thesis, research, and preprint');
+        const research=row('cv-research','Computational Biology','PDF · thesis, research and preprints');
         return `${eyebrow('CURRICULUM VITAE')}<h2>CV</h2><div class="project-list">${analytics?data:research+data}</div>`;
       }
-      case 'contact': return `${eyebrow('CONTACT')}<h2>Let’s talk.</h2><p>Reach out if you’d like to talk research, data, something you’re building, or just say hi.</p><div class="link-list">${link('mailto:vk14052k2@gmail.com','vk14052k2@gmail.com')}${link('https://github.com/varun-bhai','GitHub')}${link('https://www.linkedin.com/in/varun-kumar-3ab9a6223/','LinkedIn')}</div>`;
+      case 'contact': return `${eyebrow('CONTACT')}<h2>Let’s talk.</h2><p>Reach out if you’d like to talk research, data, something you’re building, or just say hi.</p><div class="link-list">${link('mailto:vk14052k2@gmail.com','vk14052k2@gmail.com')}${link('https://github.com/varun-bhai','GitHub')}${link('https://in.linkedin.com/in/varun-boi','LinkedIn')}</div>`;
       default: return '';
     }
   }
@@ -106,10 +171,13 @@
   }
   const valid=page=>page===null || Object.hasOwn(labels,page) || Object.hasOwn(projects,page);
   const legacyPages = {work:'data',skills:'about',awards:'beyond'};
-  const fragmentPage = location.hash.slice(1);
-  const entryPage = legacyPages[fragmentPage] || fragmentPage;
+  function pageFromURL() {
+    const fragment = location.hash.slice(1);
+    const page = legacyPages[fragment] || fragment;
+    return valid(page) ? page : 'home';
+  }
   root.querySelectorAll('.vk').forEach(app=>{
-    const s={page:valid(entryPage)?entryPage:'home',history:[]};
+    const s={page:pageFromURL(),history:[]};
     const pageEl=app.querySelector('.page');
     const nav=app.querySelector('.folders');
     const win=app.querySelector('.window');
@@ -136,6 +204,14 @@
       if(drawing)drawNap(drawing);
       if(moveFocus)win.querySelector('.close').focus({preventScroll:true});
     }
+    window.addEventListener('hashchange',()=>{
+      const page=pageFromURL();
+      if(page===s.page)return;
+      s.page=page;
+      s.history=[];
+      render(true);
+      pageEl.scrollTop=0;
+    });
     app.addEventListener('click',e=>{
       const target=e.target.closest('button[data-page],button[data-action]');
       if(!target)return;
@@ -144,6 +220,8 @@
       else if(target.dataset.page && target.dataset.page!==s.page && valid(target.dataset.page)){
         s.history.push(s.page);s.history=s.history.slice(-30);s.page=target.dataset.page;
       }else{return;}
+      const hash=s.page && s.page!=='home' ? '#'+s.page : '';
+      if(location.hash!==hash) history.replaceState(null,'',location.pathname+location.search+hash);
       render(true);
       pageEl.scrollTop = 0;
       if (window.scrollY > root.offsetTop) root.scrollIntoView({ block:'start' });
