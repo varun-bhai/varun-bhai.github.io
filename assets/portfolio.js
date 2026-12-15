@@ -87,7 +87,7 @@
       case 'home': {
         const intro=analytics
           ? 'I’m a Junior Project Analyst at ParallelDots. My projects use SQL and Python to explain changes in healthcare costs, evaluate marketplace profitability and forecast demand.'
-          : 'I study how modified peptides fold and use data to answer questions about healthcare spending, online marketplaces and inventory.';
+          : 'I started in computational biology, building tools to study how modified peptides fold. Today, I work with product image data at ParallelDots and use data analysis to explore questions in healthcare, marketplaces and inventory.';
         return `${eyebrow(analytics?'DATA ANALYSIS':'DATA · BIO')}<h1>Hi, I’m Varun.</h1><p>${intro}</p>
           ${analytics?'':'<p class="muted">BS–MS in Biology · IISER Pune · 2026<br>Computational biology thesis at IIIT Delhi</p>'}
           ${analytics?actions(btn('data','Explore my data projects →','primary'),btn('cv-data','View Data Analysis CV')):actions(btn('research','Explore my research →','primary'),btn('data','Explore my data projects'))}
